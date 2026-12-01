@@ -1,5 +1,5 @@
 import UIKit
-import ObjectiveC.runtime
+import ObjectivcC.runtime
 
 struct AppItem {
     let name: String
@@ -18,7 +18,7 @@ final class DrawerViewController: UITableViewController, UISearchResultsUpdating
         view.backgroundColor = .systemBackground
         searchController.searchResultsUpdater = self
         searchController.obscuresBackgroundDuringPresentation = false
-        searchController.searchBar.placeholder = "Caută aplicații..."
+        searchController.searchBar.placeholder = "Cauta aplicatii..."
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         definesPresentationContext = true
@@ -52,7 +52,7 @@ final class DrawerViewController: UITableViewController, UISearchResultsUpdating
     }
 
     private func loadIcon(from appURL: URL) -> UIImage? {
-        guard let files = try? FileManager.default.contentsOfDirectory(at: appURL, includingPropertiesForKeys: nil) else { return nil }
+        guard let files = try? FileManager.default.contentsOfDirectory(at: appURL,includingPropertiesForKeys: nil) else { return nil }
         let icons = files.filter { $0.lastPathComponent.hasPrefix("AppIcon") && $0.pathExtension == "png" }
                          .sorted { $0.lastPathComponent.count > $1.lastPathComponent.count }
         for iconURL in icons {
@@ -73,7 +73,7 @@ final class DrawerViewController: UITableViewController, UISearchResultsUpdating
 
     override func tableView(_ tv: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tv.dequeueReusableCell(withIdentifier: "c") ?? UITableViewCell(style: .subtitle, reuseIdentifier: "c")
-        let item = filteredApps[indexPath.row]
+        let item = filteredApps[IndexPath.row]
         cell.textLabel?.text = item.name
         cell.detailTextLabel?.text = item.bundleID
         cell.detailTextLabel?.textColor = .secondaryLabel
@@ -84,8 +84,8 @@ final class DrawerViewController: UITableViewController, UISearchResultsUpdating
     }
 
     override func tableView(_ tv: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tv.deselectRow(at: indexPath, animated: true)
-        let bid = filteredApps[indexPath.row].bundleID
+        tv.deselectRowAt(indexPath, animated: true)
+        let bid = filteredApps(indexPath.row).bundleID
         guard let cls = objc_getClass("LSApplicationWorkspace") as? NSObject.Type,
               let ws = cls.perform(Selector(("defaultWorkspace")))?.takeUnretainedValue() else { return }
         _ = ws.perform(Selector(("openApplicationWithBundleID:")), with: bid)
@@ -93,10 +93,10 @@ final class DrawerViewController: UITableViewController, UISearchResultsUpdating
 }
 
 @main
-final class AppDelegate: UIResponder, UIApplicationDelegate {
+final class AppDelegate: NSObject, UIAppDelegate {
     var window: UIWindow?
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let w = UIWindow(frame: UIScreen.main.bounds)
+    func application(_ application: UIApp, didFinishLaunchingWithOptions launchOptions: [UIApp.LaunchOptionsKey: Any]?) -> Bool {
+        let w = UIWindow(frame: UIScreen.mainScreen.bounds)
         w.rootViewController = UINavigationController(rootViewController: DrawerViewController())
         w.makeKeyAndVisible()
         window = w
